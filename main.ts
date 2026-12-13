@@ -1,3 +1,7 @@
-import fs from'fs'
-let E=process.env,I=E.MAKEFUN_INPUT_DIR||'/input',O=E.MAKEFUN_OUTPUT_DIR||'/output',f=fs.readdirSync(I)[0],d=fs.readFileSync(I+'/'+f,'utf8').trim().split(/\s+/).slice(1),o=O+'/'+f.replace(/\..*$/,'.out')
-fs.mkdirSync(O,{recursive:true});fs.writeFileSync(o,d.map(s=>s.replace(/(.)\1*/g,m=>m.length+m[0])).join('\n')+'\n');fs.chmodSync(o,420)//644
+const fs=require('fs'),E=process.env,I=E.MAKEFUN_INPUT_DIR||'/input',O=E.MAKEFUN_OUTPUT_DIR||'/output',n=fs.readdirSync(I)[0]
+let w=fs.readFileSync(I+'/'+n,'utf8').split(/\s+/).filter(Boolean).slice(1)
+fs.mkdirSync(O,{recursive:true})
+let p=O+'/'+n.replace(/\..*$/,'.out')
+let enc=s=>{let a='',k=1;for(let i=1;i<=s.length;i++)s[i]==s[i-1]?k++:(a+=k+s[i-1],k=1);return a}
+fs.writeFileSync(p,w.map(enc).join('\n')+'\n')
+fs.chmodSync(p,420)
